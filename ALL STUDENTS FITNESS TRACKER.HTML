@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Athletic Performance Tracker</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+    color: #222;
+    margin: 0;
+    padding: 1.5rem;
+  }
+  header {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  form {
+    max-width: 650px;
+    margin: 0 auto;
+    background: white;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+  }
+  th {
+    background: #2980b9;
+    color: white;
+    font-weight: 600;
+  }
+  input[type=number] {
+    width: 70px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    text-align: center;
+  }
+  button {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    background: #3498db;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background: #217dbb;
+  }
+  #results {
+    max-width: 650px;
+    margin: 1rem auto 2rem;
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+  #results h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #2980b9;
+  }
+  #bmiTable {
+    margin-top: 1rem;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #bmiTable th, #bmiTable td {
+    border: 1px solid #ddd;
+    padding: 0.4rem 0.8rem;
+    font-weight: 600;
+  }
+  #bmiTable th {
+    background: #2980b9;
+    color: white;
+  }
+  canvas {
+    display: block;
+    margin: 1rem auto;
+    max-width: 100%;
+  }
+</style>
+</head>
+<body>
+
+<header>Athletic Performance Tracker - 10 Students</header>
+
+<form id="performanceForm" aria-label="Input height, weight, and athletic performance to calculate predictions">
+  <table aria-label="Student data input">
+    <thead>
+      <tr>
+        <th>Student #</th>
+        <th>Height (cm)</th>
+        <th>Weight (kg)</th>
+        <th>Performance Score (0-100)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Generate 10 rows -->
+      <tr><td>1</td><td><input type="number" min="50" max="250" name="height1" required></td><td><input type="number" min="20" max="180" name="weight1" required></td><td><input type="number" min="0" max="100" name="performance1" required></td></tr>
+      <tr><td>2</td><td><input type="number" min="50" max="250" name="height2" required></td><td><input type="number" min="20" max="180" name="weight2" required></td><td><input type="number" min="0" max="100" name="performance2" required></td></tr>
+      <tr><td>3</td><td><input type="number" min="50" max="250" name="height3" required></td><td><input type="number" min="20" max="180" name="weight3" required></td><td><input type="number" min="0" max="100" name="performance3" required></td></tr>
+      <tr><td>4</td><td><input type="number" min="50" max="250" name="height4" required></td><td><input type="number" min="20" max="180" name="weight4" required></td><td><input type="number" min="0" max="100" name="performance4" required></td></tr>
+      <tr><td>5</td><td><input type="number" min="50" max="250" name="height5" required></td><td><input type="number" min="20" max="180" name="weight5" required></td><td><input type="number" min="0" max="100" name="performance5" required></td></tr>
+      <tr><td>6</td><td><input type="number" min="50" max="250" name="height6" required></td><td><input type="number" min="20" max="180" name="weight6" required></td><td><input type="number" min="0" max="100" name="performance6" required></td></tr>
+      <tr><td>7</td><td><input type="number" min="50" max="250" name="height7" required></td><td><input type="number" min="20" max="180" name="weight7" required></td><td><input type="number" min="0" max="100" name="performance7" required></td></tr>
+      <tr><td>8</td><td><input type="number" min="50" max="250" name="height8" required></td><td><input type="number" min="20" max="180" name="weight8" required></td><td><input type="number" min="0" max="100" name="performance8" required></td></tr>
+      <tr><td>9</td><td><input type="number" min="50" max="250" name="height9" required></td><td><input type="number" min="20" max="180" name="weight9" required></td><td><input type="number" min="0" max="100" name="performance9" required></td></tr>
+      <tr><td>10</td><td><input type="number" min="50" max="250" name="height10" required></td><td><input type="number" min="20" max="180" name="weight10" required></td><td><input type="number" min="0" max="100" name="performance10" required></td></tr>
+    </tbody>
+  </table>
+  <button type="submit" aria-label="Calculate and show results">Calculate & Show Analysis</button>
+</form>
+
+<section id="results" style="display:none;" aria-live="polite" aria-atomic="true">
+  <h3>Individual Student Performance and Prediction</h3>
+  <table id="resultsTable" style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>Student #</th>
+        <th>BMI</th>
+        <th>BMI Category</th>
+        <th>Performance Score</th>
+        <th>Athlete Potential</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>Overall Performance Distribution</h3>
+  <canvas id="pieChart" style="max-width:600px; margin: 2rem auto; display: block;"></canvas>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const form = document.getElementById('performanceForm');
+  const resultsSection = document.getElementById('results');
+  const resultsTableBody = resultsSection.querySelector('tbody');
+  const pieCtx = document.getElementById('pieChart').getContext('2d');
+  let pieChart;
+
+  function getBmiCategory(bmi) {
+    if (bmi < 18.5) return "Underweight";
+    if (bmi < 25) return "Normal weight";
+    if (bmi < 30) return "Overweight";
+    return "Obese";
+  }
+
+  function predictAthlete(bmi, performance) {
+    if (bmi >= 18.5 && bmi < 25 && performance >= 70) return "Likely";
+    return "Unlikely";
+  }
+
+  function getPerformanceCategory(score) {
+    if (score >= 85) return "Excellent";
+    if (score >= 70) return "Good";
+    if (score >= 50) return "Average";
+    return "Needs Improvement";
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    resultsTableBody.innerHTML = '';
+    const rows = [];
+    const performanceDist = { Excellent:0, Good:0, Average:0, "Needs Improvement":0 };
+
+    for(let i = 1; i <= 10; i++) {
+      const heightCm = Number(form[`height${i}`].value);
+      const weightKg = Number(form[`weight${i}`].value);
+      const perfScore = Number(form[`performance${i}`].value);
+
+      const heightM = heightCm / 100;
+      const bmi = weightKg / (heightM * heightM);
+      const bmiCat = getBmiCategory(bmi);
+      const athletePrediction = predictAthlete(bmi, perfScore);
+      const perfCat = getPerformanceCategory(perfScore);
+
+      performanceDist[perfCat]++;
+      rows.push({i, bmi, bmiCat, perfScore, athletePrediction});
+
+      resultsTableBody.innerHTML += `
+        <tr>
+          <td>${i}</td>
+          <td>${bmi.toFixed(2)}</td>
+          <td>${bmiCat}</td>
+          <td>${perfScore}</td>
+          <td>${athletePrediction}</td>
+        </tr>
+      `;
+    }
+
+    // Draw pie chart for performance distribution
+    if(pieChart) pieChart.destroy();
+    pieChart = new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: Object.keys(performanceDist),
+        datasets: [{
+          label: 'Performance Distribution',
+          data: Object.values(performanceDist),
+          backgroundColor: ['#27ae60','#2980b9','#f39c12','#c0392b'],
+          borderColor: '#fff',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: { enabled: true }
+        }
+      }
+    });
+
+    resultsSection.style.display = 'block';
+    resultsSection.scrollIntoView({behavior: 'smooth'});
+  });
+</script>
+
+</body>
+</html>
